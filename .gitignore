@@ -2,3 +2,5 @@
 .env
 venv
 src/data
+metric.py
+metrics.txt
