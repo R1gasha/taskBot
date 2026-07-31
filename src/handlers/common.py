@@ -5,6 +5,7 @@ from aiogram.fsm.context import FSMContext
 from database import *
 from fsm_states import States
 import aiohttp
+from database import ItemManager
 
 router = Router()
 
@@ -60,10 +61,11 @@ async def clearTask(message: types.Message, state: FSMContext):
 
 
 @router.message(States.delete_state)
-async def process_delete(message: types.Message, state: FSMContext):
+async def process_delete(message: types.Message, state: FSMContext, manager: ItemManager):
     user_id = int(message.from_user.id)
     number = int(message.text)
-    res = await tasks_manager.delete(user_id, number)
+    res = await manager.delete(user_id, number)
+
     if res:
         await message.answer(f'Задача удалена!')
     else:
