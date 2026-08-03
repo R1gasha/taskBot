@@ -6,8 +6,11 @@ import asyncio
 from config import BOT_TOKEN
 from remainder import reminder
 from database import *
-from handlers import common, admin
 from handlers.admin import ADMIN_IDS
+from repositories.task_repo_sqlite import SQLiteTaskRepository
+from service.task_service import TaskService
+from handlers.common import get_common_router
+from handlers.admin import get_admin_handlers
 
 async def setup_commands(bot: Bot):
     common_commands = [
@@ -42,12 +45,17 @@ async def main():
     bot = Bot(BOT_TOKEN)
     dp = Dispatcher()
 
-    dp.include_router(common.router)
-    dp.include_router(admin.router)
+    task_repo = SQLiteTaskRepository()
+    task_service = TaskService(task_repo)
 
+    common_router = get_common_router(task_service)
+    admin_router = get_admin_handlers()
+
+    dp.include_router(common_router)
+    dp.include_router(admin_router)
+    
+    print('Start')
     await init_db()
-    #asyncio.create_task(reminder(bot))
-    await setup_commands(bot)
     await dp.start_polling(bot)
 
 if __name__ == '__main__':
