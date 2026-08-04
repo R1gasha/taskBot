@@ -1,12 +1,9 @@
 from aiogram import Router, types
 from aiogram.filters import Command
-from aiogram.fsm.context import FSMContext
 from database import *
-from fsm_states import States
 from aiogram import F
 import aiohttp
 from config import HOST_METRIC, PORT_METRIC
-from service.task_service import TaskService
 from prometheus_client.parser import text_string_to_metric_families
 
 # admin_id
@@ -62,32 +59,3 @@ def get_admin_handlers() -> Router:
 
 
     return router
-
-
-
-
-
-
-
-
-
-
-
-# @router.message(Command(commands='timer'))
-# async def addTimer(message: types.Message, state: FSMContext):
-#     await message.answer('Установим мою частоту напоминаний:')
-#     await state.set_state(States.timer_state)
-#     current_state = await state.get_state()
-#     print(current_state)
-
-# @router.message(States.timer_state)
-# async def proccess_timer(message: types.Message, state: FSMContext):
-#     user_id = int(message.from_user.id)
-#     try:
-#         timer = int(message.text)
-#     except ValueError:
-#         await message.answer(f'Введите корректное число, а то не разработаем приложение')
-#         return
-#     await add_timer(user_id, timer)
-#     await state.clear()
-#     print("Состояние очищено")  

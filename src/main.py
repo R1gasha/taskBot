@@ -1,7 +1,5 @@
-from aiogram import Bot, Dispatcher, types
+from aiogram import Bot, Dispatcher
 from aiogram.types import BotCommand, BotCommandScopeDefault, BotCommandScopeChat
-from aiogram.fsm.context import FSMContext
-from aiogram.fsm.storage.memory import MemoryStorage
 import asyncio
 from config import BOT_TOKEN
 from remainder import reminder
