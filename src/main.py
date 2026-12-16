@@ -2,7 +2,7 @@ from aiogram import Bot, Dispatcher
 from aiogram.types import BotCommand, BotCommandScopeDefault, BotCommandScopeChat
 import asyncio
 from config import BOT_TOKEN
-from remainder import reminder
+#from remainder import reminder
 from database import *
 from handlers.admin import ADMIN_IDS
 from repositories.task_repo_sqlite import SQLiteTaskRepository
