@@ -16,8 +16,11 @@ def get_admin_handlers() -> Router:
 
     @router.message(Command('metrics'))
     async def cmd_metrics(message: types.Message):
+        if not HOST_METRIC or not PORT_METRIC:
+            await message.answer('Ошибка получения метрик')
+            return
         async with aiohttp.ClientSession() as session:
-            async with session.get(f'http://{HOST_METRIC}:{PORT_METRIC}/metrics') as resp:
+    	    async with session.get(f'http://{HOST_METRIC}:{PORT_METRIC}/metrics') as resp:
                 if resp.status != 200:
                     await message.answer('Ошибка получения метрик')
                     return
