@@ -20,5 +20,6 @@ COPY ./src/domain/ /app/domain
 COPY ./src/handlers/ /app/handlers
 COPY ./src/repositories/ /app/repositories
 COPY ./src/service/ /app/service
+COPY ./src/infrastructure/ /app/infrastructure
 COPY ./src/*.py /app
 ENTRYPOINT ["python3", "/app/main.py"]

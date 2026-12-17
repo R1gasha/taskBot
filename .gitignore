@@ -4,3 +4,5 @@ venv
 src/data
 metric.py
 metrics.txt
+**/*.db
+img/
