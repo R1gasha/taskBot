@@ -1,4 +1,4 @@
-from config import DB_NAME
+from infrastructure.config import DB_NAME
 from domain.models.task import Task
 from domain.interface.interface_repo import ITaskRepository
 import asyncio, aiosqlite

@@ -1,5 +1,5 @@
 import os
-from config import DB_NAME
+from infrastructure.config import DB_NAME
 import asyncio, aiosqlite
 from dotenv import load_dotenv
 

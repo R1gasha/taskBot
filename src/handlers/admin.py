@@ -1,9 +1,9 @@
 from aiogram import Router, types
 from aiogram.filters import Command
-from database import *
+from infrastructure.database import *
 from aiogram import F
 import aiohttp
-from config import HOST_METRIC, PORT_METRIC
+from infrastructure.config import HOST_METRIC, PORT_METRIC
 from prometheus_client.parser import text_string_to_metric_families
 
 # admin_id

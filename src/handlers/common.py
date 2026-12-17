@@ -2,7 +2,7 @@ from aiogram import Router, types, Bot
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from service.task_service import TaskService
-from fsm_states import States
+from handlers.fsm_states import States
 import aiohttp
 
 CATS_URL = 'https://api.thecatapi.com/v1/images/search'
